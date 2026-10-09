@@ -5,6 +5,6 @@ build/
 *.bak
 *.zip
 *.sha256
+*.rmskin
 Thumbs.db
 desktop.ini
-*.rmskin

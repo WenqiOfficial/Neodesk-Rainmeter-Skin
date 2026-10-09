@@ -16,7 +16,9 @@ https://www.rainmeter.net/
 
 ## Install NeoDesk
 
-Download `NeoDesk_<version>.zip`, then extract the `NeoDesk` folder into your Rainmeter `Skins` directory.
+Download `NeoDesk_<version>.rmskin`, then double-click it to install the skin with Rainmeter.
+
+If you prefer manual installation, extract the `NeoDesk` folder from the ZIP package into your Rainmeter `Skins` directory.
 
 A typical path is:
 

@@ -41,3 +41,5 @@ jobs:
           files: |
             dist/*.zip
             dist/*.sha256
+            dist/*.rmskin
+            dist/*.rmskin.sha256

@@ -23,7 +23,11 @@ The output is written to:
 ```text
 dist\NeoDesk_<version>.zip
 dist\NeoDesk_<version>.zip.sha256
+dist\NeoDesk_<version>.rmskin
+dist\NeoDesk_<version>.rmskin.sha256
 ```
+
+The `.rmskin` file is a ZIP archive with the `.rmskin` extension, which Rainmeter's SkinInstaller uses for one-click installation.
 
 ## What the build does
 
@@ -33,7 +37,8 @@ dist\NeoDesk_<version>.zip.sha256
 4. Writes the version into `@Resources\Theme\Version.inc`.
 5. Writes the version into each skin's `[Metadata] Version=` field.
 6. Creates the zip package.
-7. Creates the SHA-256 checksum file.
+7. Creates the `.rmskin` package.
+8. Creates SHA-256 checksum files for both packages.
 
 The build does not modify the source files.
 
@@ -70,6 +75,6 @@ The workflow will:
 2. Build the skin package.
 3. Generate release notes from `CHANGELOG.md`.
 4. Create a GitHub release.
-5. Attach the zip and checksum files.
+5. Attach the zip, `.rmskin`, and checksum files.
 
 Before tagging a release, add a matching section to `CHANGELOG.md`.

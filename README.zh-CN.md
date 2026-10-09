@@ -24,8 +24,8 @@ NeoDesk 是一套为 Windows 设计的紧凑型 Rainmeter 皮肤，包含时钟�
 
 ## 安装
 
-1. 从 [releases](https://github.com/WenqiOfficial/Neodesk-Rainmeter-Skin/releases) 下载最新的 `NeoDesk_<version>.zip`。
-2. 将 `NeoDesk` 文件夹解压到 Rainmeter 的 `Skins` 目录。
+1. 从 [releases](https://github.com/WenqiOfficial/Neodesk-Rainmeter-Skin/releases) 下载最新的 `NeoDesk_<version>.rmskin`。
+2. 双击 `.rmskin` 文件即可通过 Rainmeter 安装；也可以把 `NeoDesk` 文件夹解压到 Rainmeter 的 `Skins` 目录。
 3. 刷新 Rainmeter 并启用你需要的布局。
 
 详细说明见 [docs/INSTALL.md](docs/INSTALL.md)。
@@ -48,6 +48,8 @@ NeoDesk 是一套为 Windows 设计的紧凑型 Rainmeter 皮肤，包含时钟�
 
 - `dist\NeoDesk_<version>.zip`
 - `dist\NeoDesk_<version>.zip.sha256`
+- `dist\NeoDesk_<version>.rmskin`
+- `dist\NeoDesk_<version>.rmskin.sha256`
 
 详见 [docs/BUILD.md](docs/BUILD.md)。
 
@@ -57,7 +59,7 @@ NeoDesk 是一套为 Windows 设计的紧凑型 Rainmeter 皮肤，包含时钟�
 
 1. 构建皮肤包。
 2. 从 `CHANGELOG.md` 生成 release 内容。
-3. 发布 GitHub Release 并附带 zip 和校验文件。
+3. 发布 GitHub Release 并附带 zip、`.rmskin` 和校验文件。
 
 ## 项目结构
 

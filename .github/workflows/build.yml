@@ -26,4 +26,6 @@ jobs:
           path: |
             dist/*.zip
             dist/*.sha256
+            dist/*.rmskin
+            dist/*.rmskin.sha256
           if-no-files-found: error

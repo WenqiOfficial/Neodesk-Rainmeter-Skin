@@ -24,8 +24,8 @@ NeoDesk is a compact Rainmeter suite for Windows. It combines a clock, greeting 
 
 ## Install
 
-1. Download the latest `NeoDesk_<version>.zip` from the [releases](https://github.com/WenqiOfficial/Neodesk-Rainmeter-Skin/releases) page.
-2. Extract the `NeoDesk` folder into your Rainmeter `Skins` directory.
+1. Download the latest `NeoDesk_<version>.rmskin` from the [releases](https://github.com/WenqiOfficial/Neodesk-Rainmeter-Skin/releases) page.
+2. Double-click the `.rmskin` file to install it with Rainmeter, or extract the `NeoDesk` folder into your Rainmeter `Skins` directory.
 3. Refresh Rainmeter and enable the layouts you want.
 
 Detailed instructions are in [docs/INSTALL.md](docs/INSTALL.md).
@@ -48,6 +48,8 @@ Output is written to:
 
 - `dist\NeoDesk_<version>.zip`
 - `dist\NeoDesk_<version>.zip.sha256`
+- `dist\NeoDesk_<version>.rmskin`
+- `dist\NeoDesk_<version>.rmskin.sha256`
 
 See [docs/BUILD.md](docs/BUILD.md).
 
@@ -57,7 +59,7 @@ Pushing a tag such as `v1.2.0` triggers the release workflow. GitHub Actions wil
 
 1. Build the package.
 2. Generate release notes from `CHANGELOG.md`.
-3. Publish a GitHub release with the zip and checksum.
+3. Publish a GitHub release with the zip, `.rmskin`, and checksum files.
 
 ## Project structure
 

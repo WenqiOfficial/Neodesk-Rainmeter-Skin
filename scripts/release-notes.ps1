@@ -34,7 +34,9 @@ $bodyLines = @(
     "### Assets",
     "",
     "- NeoDesk_$Version.zip",
-    "- NeoDesk_$Version.zip.sha256"
+    "- NeoDesk_$Version.zip.sha256",
+    "- NeoDesk_$Version.rmskin",
+    "- NeoDesk_$Version.rmskin.sha256"
 )
 
 $body = $bodyLines -join [Environment]::NewLine

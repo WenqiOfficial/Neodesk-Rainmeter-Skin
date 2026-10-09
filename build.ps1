@@ -15,6 +15,8 @@ $stage = Join-Path $buildRoot 'NeoDesk'
 $outDir = Join-Path $repo $OutputDir
 $zipPath = Join-Path $outDir ("NeoDesk_{0}.zip" -f $resolvedVersion)
 $hashPath = "$zipPath.sha256"
+$rmskinPath = Join-Path $outDir ("NeoDesk_{0}.rmskin" -f $resolvedVersion)
+$rmskinHashPath = "$rmskinPath.sha256"
 
 if (Test-Path -LiteralPath $buildRoot) {
     Remove-Item -LiteralPath $buildRoot -Recurse -Force
@@ -69,7 +71,13 @@ Compress-Archive -Path $stage -DestinationPath $zipPath -Force
 $hash = Get-FileHash -LiteralPath $zipPath -Algorithm SHA256
 ("$($hash.Hash)  $(Split-Path -Leaf $zipPath)") | Set-Content -LiteralPath $hashPath -Encoding ASCII
 
+Copy-Item -LiteralPath $zipPath -Destination $rmskinPath -Force
+$rmskinHash = Get-FileHash -LiteralPath $rmskinPath -Algorithm SHA256
+("$($rmskinHash.Hash)  $(Split-Path -Leaf $rmskinPath)") | Set-Content -LiteralPath $rmskinHashPath -Encoding ASCII
+
 Write-Host "NeoDesk build complete."
 Write-Host "Version: $resolvedVersion"
 Write-Host "Package: $zipPath"
 Write-Host "SHA256:  $hashPath"
+Write-Host "RMSkin:  $rmskinPath"
+Write-Host "RMSHA256: $rmskinHashPath"

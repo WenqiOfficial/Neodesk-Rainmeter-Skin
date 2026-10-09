@@ -6,6 +6,7 @@
 
 - Automated release workflow triggered by `v*` tags.
 - Automatic release notes generated from `CHANGELOG.md`.
+- Added `.rmskin` package output alongside the ZIP package.
 
 ### Improved
 
