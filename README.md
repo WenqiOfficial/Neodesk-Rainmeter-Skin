@@ -10,6 +10,20 @@ NeoDesk is a compact Rainmeter suite for Windows. It combines a clock, greeting 
 
 NeoDesk uses **OPPO Sans 4.0**. The release packages include the original font, copyright notice, and license. The notice is at `@Resources/Fonts/LICENSE-OPPO-Sans-4.0` in the skin.
 
+## Screenshots
+
+Rainmeter screenshots use sample data to show all five widgets together.
+
+![NeoDesk layout with the clock and greeting on the left, system and network monitors on the right, and the audio visualizer below](docs/screenshots/overview.png)
+
+### System and network monitors
+
+![CPU, RAM, and Intel and NVIDIA GPU usage beside Wi-Fi signal, IP addresses, and transfer speeds](docs/screenshots/monitoring.png)
+
+### Audio visualizer
+
+![Audio spectrum in white bars with a dim reflection below](docs/screenshots/visualizer.png)
+
 ## Features
 
 - **System** — CPU usage and live frequency, RAM physical/committed usage, and automatically detected GPU usage on one shared, brand-colored bar.

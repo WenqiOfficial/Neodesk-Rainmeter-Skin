@@ -10,6 +10,20 @@ NeoDesk 是一套为 Windows 设计的紧凑型 Rainmeter 皮肤，包含时钟�
 
 NeoDesk 使用 **OPPO Sans 4.0**。发布包内含官方原版字体，版权声明和字体许可位于皮肤目录的 `@Resources/Fonts/LICENSE-OPPO-Sans-4.0`。
 
+## 界面截图
+
+截图由 Rainmeter 实际渲染，使用示例数据展示五个组件的组合效果。
+
+![NeoDesk 总览，左侧是时钟和问候卡片，右侧是系统和网络监控，下方是音频可视化](docs/screenshots/overview.png)
+
+### 系统与网络监控
+
+![系统卡片显示 CPU、内存和 Intel 与 NVIDIA 双显卡占用，网络卡片显示 Wi-Fi 信号、IP 地址和实时网速](docs/screenshots/monitoring.png)
+
+### 音频可视化
+
+![白色音频频谱及下方的半透明倒影](docs/screenshots/visualizer.png)
+
 ## 功能
 
 - **System** — CPU 占用率与实时频率、内存物理/提交占用，以及自动检测的显卡占用率和按品牌分色的共享进度条。
