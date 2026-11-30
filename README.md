@@ -8,9 +8,11 @@
 
 NeoDesk is a compact Rainmeter suite for Windows. It combines a clock, greeting card, network monitor, system monitor, and a 121-band audio visualizer in a consistent dark-card design.
 
+NeoDesk uses **OPPO Sans 4.0**. The release packages include the original font, copyright notice, and license. The notice is at `@Resources/Fonts/LICENSE-OPPO-Sans-4.0` in the skin.
+
 ## Features
 
-- **System** — CPU usage and live frequency, RAM physical/committed usage, and dual-GPU usage with a shared progress bar.
+- **System** — CPU usage and live frequency, RAM physical/committed usage, and automatically detected GPU usage on one shared, brand-colored bar.
 - **Clock** — large centered time and date card.
 - **Network** — SSID, signal quality, local IP, public IP, and live transfer rates.
 - **Greeting** — time-based greeting, Windows account avatar, and random sentence.
@@ -25,7 +27,7 @@ NeoDesk is a compact Rainmeter suite for Windows. It combines a clock, greeting 
 ## Install
 
 1. Download the latest `NeoDesk_<version>.rmskin` from the [releases](https://github.com/WenqiOfficial/Neodesk-Rainmeter-Skin/releases) page.
-2. Double-click the `.rmskin` file to install it with Rainmeter, or extract the `NeoDesk` folder into your Rainmeter `Skins` directory.
+2. Double-click the `.rmskin` file to install it with Rainmeter. For manual installation, extract the `NeoDesk` folder from the release ZIP into your Rainmeter `Skins` directory.
 3. Refresh Rainmeter and enable the layouts you want.
 
 Detailed instructions are in [docs/INSTALL.md](docs/INSTALL.md).

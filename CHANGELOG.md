@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Detect physical GPUs on load and refresh, match current adapter LUIDs, and display utilization in PCI order.
+- Fit GPU names and usage values on single lines with a brand-colored shared progress bar.
+- Use the original OPPO Sans 4.0 variable font with the vendor license notice.
+- Generate installable Rainmeter packages and publish them alongside ZIP archives and SHA-256 checksums.
+
+## 1.2.1 - 2026-10-09
+
+- Updated the public IP lookup in the Network skin.
+
 ## 1.2.0 - 2026-10-08
 
 ### Added

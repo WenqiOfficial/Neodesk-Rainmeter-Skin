@@ -10,3 +10,4 @@ NeoDesk/**/*.lua binary
 
 *.png binary
 *.ttf binary
+NeoDesk/@Resources/Fonts/LICENSE-OPPO-Sans-4.0 -text -whitespace

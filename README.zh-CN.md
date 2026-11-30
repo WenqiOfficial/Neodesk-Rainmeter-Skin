@@ -8,9 +8,11 @@
 
 NeoDesk 是一套为 Windows 设计的紧凑型 Rainmeter 皮肤，包含时钟、问候卡片、网络状态、系统监控和 121 段音频可视化器，整体采用统一的深色卡片风格。
 
+NeoDesk 使用 **OPPO Sans 4.0**。发布包内含官方原版字体，版权声明和字体许可位于皮肤目录的 `@Resources/Fonts/LICENSE-OPPO-Sans-4.0`。
+
 ## 功能
 
-- **System** — CPU 占用率与实时频率、内存物理/提交占用，以及双显卡共享进度条。
+- **System** — CPU 占用率与实时频率、内存物理/提交占用，以及自动检测的显卡占用率和按品牌分色的共享进度条。
 - **Clock** — 居中的大号时间和日期卡片。
 - **Network** — SSID、信号强度、内网 IP、公网 IP 和实时网速。
 - **Greeting** — 按时段问候、Windows 账户头像和随机句子。
@@ -25,7 +27,7 @@ NeoDesk 是一套为 Windows 设计的紧凑型 Rainmeter 皮肤，包含时钟�
 ## 安装
 
 1. 从 [releases](https://github.com/WenqiOfficial/Neodesk-Rainmeter-Skin/releases) 下载最新的 `NeoDesk_<version>.rmskin`。
-2. 双击 `.rmskin` 文件即可通过 Rainmeter 安装；也可以把 `NeoDesk` 文件夹解压到 Rainmeter 的 `Skins` 目录。
+2. 双击 `.rmskin` 文件通过 Rainmeter 安装。手动安装时，将发布 ZIP 中的 `NeoDesk` 文件夹解压到 Rainmeter 的 `Skins` 目录。
 3. 刷新 Rainmeter 并启用你需要的布局。
 
 详细说明见 [docs/INSTALL.md](docs/INSTALL.md)。

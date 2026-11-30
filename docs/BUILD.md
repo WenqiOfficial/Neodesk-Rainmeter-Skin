@@ -16,7 +16,7 @@ This generates a development version such as `dev+202610082045`.
 .\build.ps1 -Release 1.2.0
 ```
 
-This generates `NeoDesk_1.2.0.zip`.
+This generates the ZIP and RMSKIN packages for version 1.2.0.
 
 The output is written to:
 
@@ -27,7 +27,7 @@ dist\NeoDesk_<version>.rmskin
 dist\NeoDesk_<version>.rmskin.sha256
 ```
 
-The `.rmskin` file is a ZIP archive with the `.rmskin` extension, which Rainmeter's SkinInstaller uses for one-click installation.
+The ZIP contains the `NeoDesk` folder for manual installation. The RMSKIN contains `RMSKIN.ini`, `Skins/NeoDesk/`, and the footer required by Rainmeter's Skin Installer.
 
 ## What the build does
 
@@ -40,9 +40,11 @@ The `.rmskin` file is a ZIP archive with the `.rmskin` extension, which Rainmete
 7. Creates the `.rmskin` package.
 8. Creates SHA-256 checksum files for both packages.
 
-The build does not modify the source files.
+The build stages OPPO Sans 4.0 from a verified local copy or downloads it from ColorOS when needed. It checks the original font and license notice against their SHA-256 hashes before packaging. A clean checkout needs network access for that download.
 
-The staging step excludes the old MiSans font files and fallback avatar if they are present in a local checkout.
+For direct development with the source skin, run `.\scripts\prepare-font.ps1` to place the official font in `NeoDesk\@Resources\Fonts`. Git ignores the local TTF. The ZIP and RMSKIN include the font and copyright notice.
+
+The staging step excludes the old MiSans font files and fallback avatar if present in a local checkout.
 
 ## Versioning
 

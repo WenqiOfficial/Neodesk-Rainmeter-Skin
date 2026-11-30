@@ -38,8 +38,9 @@ jobs:
           name: NeoDesk ${{ steps.version.outputs.version }}
           tag_name: ${{ github.ref_name }}
           body_path: dist/RELEASE_NOTES.md
+          fail_on_unmatched_files: true
           files: |
-            dist/*.zip
-            dist/*.sha256
-            dist/*.rmskin
-            dist/*.rmskin.sha256
+            dist/NeoDesk_${{ steps.version.outputs.version }}.zip
+            dist/NeoDesk_${{ steps.version.outputs.version }}.zip.sha256
+            dist/NeoDesk_${{ steps.version.outputs.version }}.rmskin
+            dist/NeoDesk_${{ steps.version.outputs.version }}.rmskin.sha256

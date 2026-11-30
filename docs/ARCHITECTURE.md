@@ -7,9 +7,10 @@ NeoDesk is a single Rainmeter skin suite. The repository is organized so the ski
 ```text
 NeoDesk/
   @Resources/
+    Fonts/        OPPO Sans 4.0 license notice and local font file when prepared.
     Images/       Shared images.
     Language/     English and Chinese label files.
-    Scripts/      Runtime Lua scripts.
+    Scripts/      Runtime PowerShell and Lua scripts.
     Text/         Random sentence source for the greeting skin.
     Theme/        Shared settings, styles, and version metadata.
   Clock/          Time and date skin.
@@ -23,13 +24,13 @@ NeoDesk/
 
 ## Shared resources
 
-`@Resources\Theme\Styles.inc` contains the shared design tokens and meter styles. `@Resources\Theme\Settings.inc` contains user-adjustable options such as language, reflection behavior, GPU labels, and GPU LUID overrides. `@Resources\Theme\Version.inc` stores the canonical skin metadata and the build-injected version.
+`@Resources\Theme\Styles.inc` contains the shared design tokens and meter styles. `@Resources\Theme\Settings.inc` contains user-adjustable options such as language and reflection behavior. `@Resources\Theme\Version.inc` stores the canonical skin metadata and the build-injected version.
 
 `@Resources\Language\English.inc` and `Chinese.inc` provide display labels. The active language is selected by the `Language` variable in `Settings.inc`.
 
 ## Skin logic
 
-Each skin is a standalone `.ini` file. Shared options are pulled in through `@include` directives. The system skin additionally loads `GpuSplit.lua`, which reads `UsageMonitor` GPU Engine samples and computes per-adapter usage.
+Each skin is a standalone `.ini` file. Shared options are pulled in through `@include` directives. The system skin runs `GetGpuLuids.ps1` through Rainmeter's built-in `RunCommand` on load and refresh. `GpuSplit.lua` matches each detected physical adapter to the `UsageMonitor` GPU Engine samples and fits the GPU labels and percentages into the System card.
 
 The visualizer skins are generated variants. The main, no-reflection, left, and right versions all share the same audio engine and design vocabulary.
 
@@ -39,6 +40,6 @@ Runtime skin files use UTF-16 LE with BOM. This is required by Rainmeter for Uni
 
 ## Build system
 
-`build.ps1` copies the skin to a staging directory, injects the version, copies the project documents into the package, and creates a zip with a SHA-256 checksum.
+`build.ps1` copies the skin to a staging directory, prepares the OPPO font, injects the version, and generates ZIP and RMSKIN packages with SHA-256 checksums.
 
 GitHub Actions uses the same build script on Windows. A push to the main branch creates a development artifact. A tag push creates a release package.

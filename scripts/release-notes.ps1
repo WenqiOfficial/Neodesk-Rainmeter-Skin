@@ -16,15 +16,13 @@ if (-not (Test-Path -LiteralPath $changelogPath)) {
 
 $changelog = Get-Content -LiteralPath $changelogPath -Raw
 $escapedVersion = [regex]::Escape($Version)
-$pattern = "(?ms)^##\s+$escapedVersion(?:\s*-\s*[^\r\n]+)?\r?\n(.*?)(?=^##\s|\z)"
+$pattern = "(?ms)^##[ \t]+$escapedVersion[ \t]*(?:-[ \t]*[^\r\n]+)?\r?\n(.*?)(?=^##[ \t]|\z)"
 $match = [regex]::Match($changelog, $pattern)
 
-if ($match.Success) {
-    $changes = $match.Groups[1].Value.Trim()
+if (-not $match.Success) {
+    throw "CHANGELOG.md is missing a section for version $Version."
 }
-else {
-    $changes = 'See the commit history for details.'
-}
+$changes = $match.Groups[1].Value.Trim()
 
 $bodyLines = @(
     "## NeoDesk $Version",

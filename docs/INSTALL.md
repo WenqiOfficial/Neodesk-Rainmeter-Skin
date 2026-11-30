@@ -20,6 +20,8 @@ Download `NeoDesk_<version>.rmskin`, then double-click it to install the skin wi
 
 If you prefer manual installation, extract the `NeoDesk` folder from the ZIP package into your Rainmeter `Skins` directory.
 
+Both release packages include OPPO Sans 4.0. When installing from a Git checkout, run `.\scripts\prepare-font.ps1` in the repository before copying the source skin.
+
 A typical path is:
 
 ```text
@@ -71,21 +73,8 @@ HideVizReflection=0
 - `0` shows the reflection.
 - `1` hides the reflection.
 
-### GPU names
-
-```ini
-GpuIntelName=Intel Iris Xe
-GpuNvidiaName=Nvidia MX450
-```
-
-### GPU LUIDs
-
-```ini
-GpuLuid0Override=0x00000000_0x000143A3
-GpuLuid1Override=0x00000000_0x00015568
-```
-
-The first value maps to the Intel slot, and the second maps to the NVIDIA slot.
-If your GPU values are displayed in the wrong order, swap these two values.
-
 Save the file and refresh Rainmeter.
+
+### GPU display
+
+The System skin discovers physical GPUs when it loads or refreshes. It displays their model names and utilization in PCI order, with a shared bar colored by brand. Refresh the System skin after changing the hardware.

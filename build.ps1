@@ -40,6 +40,8 @@ if (Test-Path -LiteralPath $stagedFonts -PathType Container) {
     }
 }
 
+& (Join-Path $repo 'scripts/prepare-font.ps1') -FontsPath $stagedFonts
+
 foreach ($doc in @('README.md', 'README.zh-CN.md', 'LICENSE', 'CHANGELOG.md')) {
     Copy-Item -LiteralPath (Join-Path $repo $doc) -Destination $stage -Force
 }
@@ -84,7 +86,45 @@ Compress-Archive -Path $stage -DestinationPath $zipPath -Force
 $hash = Get-FileHash -LiteralPath $zipPath -Algorithm SHA256
 ("$($hash.Hash)  $(Split-Path -Leaf $zipPath)") | Set-Content -LiteralPath $hashPath -Encoding ASCII
 
-Copy-Item -LiteralPath $zipPath -Destination $rmskinPath -Force
+Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+$installer = Join-Path $buildRoot 'NeoDesk.rmskin'
+$package = [IO.File]::Create($installer)
+try {
+    $archive = [IO.Compression.ZipArchive]::new($package, [IO.Compression.ZipArchiveMode]::Create, $true)
+    try {
+        $manifest = [IO.StreamWriter]::new($archive.CreateEntry('RMSKIN.ini').Open(), [Text.Encoding]::ASCII)
+        try {
+            $manifest.WriteLine('[rmskin]')
+            $manifest.WriteLine('Name=NeoDesk')
+            $manifest.WriteLine('Author=WenqiOfficial')
+            $manifest.WriteLine("Version=$resolvedVersion")
+            $manifest.WriteLine('MinimumRainmeter=4.5.0')
+        } finally {
+            $manifest.Dispose()
+        }
+
+        Get-ChildItem -LiteralPath $stage -Recurse -File | ForEach-Object {
+            $relative = $_.FullName.Substring($stage.Length + 1).Replace('\', '/')
+            $null = [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $_.FullName, "Skins/NeoDesk/$relative")
+        }
+    } finally {
+        $archive.Dispose()
+    }
+
+    # Rainmeter reads the ZIP length, flags byte, and null-terminated RMSKIN signature.
+    $footer = [IO.BinaryWriter]::new($package)
+    try {
+        $footer.Write([long]$package.Length)
+        $footer.Write([byte]0)
+        $footer.Write([Text.Encoding]::ASCII.GetBytes('RMSKIN'))
+        $footer.Write([byte]0)
+    } finally {
+        $footer.Dispose()
+    }
+} finally {
+    $package.Dispose()
+}
+Copy-Item -LiteralPath $installer -Destination $rmskinPath -Force
 $rmskinHash = Get-FileHash -LiteralPath $rmskinPath -Algorithm SHA256
 ("$($rmskinHash.Hash)  $(Split-Path -Leaf $rmskinPath)") | Set-Content -LiteralPath $rmskinHashPath -Encoding ASCII
 
