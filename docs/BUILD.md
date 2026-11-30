@@ -42,6 +42,8 @@ The `.rmskin` file is a ZIP archive with the `.rmskin` extension, which Rainmete
 
 The build does not modify the source files.
 
+The staging step excludes the old MiSans font files and fallback avatar if they are present in a local checkout.
+
 ## Versioning
 
 - Development builds use `dev+yyyyMMddHHmm`.

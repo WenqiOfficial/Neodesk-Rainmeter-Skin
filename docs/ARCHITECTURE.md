@@ -7,7 +7,6 @@ NeoDesk is a single Rainmeter skin suite. The repository is organized so the ski
 ```text
 NeoDesk/
   @Resources/
-    Fonts/        Bundled MiSans fonts.
     Images/       Shared images.
     Language/     English and Chinese label files.
     Scripts/      Runtime Lua scripts.

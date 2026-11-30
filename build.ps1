@@ -27,6 +27,19 @@ New-Item -ItemType Directory -Path $outDir -Force | Out-Null
 
 Copy-Item -LiteralPath (Join-Path $repo 'NeoDesk') -Destination $buildRoot -Recurse -Force
 
+$stagedResources = Join-Path $stage '@Resources'
+$localAvatar = Join-Path $stagedResources 'Images\Avatar.png'
+if (Test-Path -LiteralPath $localAvatar -PathType Leaf) {
+    Remove-Item -LiteralPath $localAvatar
+}
+
+$stagedFonts = Join-Path $stagedResources 'Fonts'
+if (Test-Path -LiteralPath $stagedFonts -PathType Container) {
+    Get-ChildItem -LiteralPath $stagedFonts -Filter 'MiSans-*.ttf' -File | ForEach-Object {
+        Remove-Item -LiteralPath $_.FullName
+    }
+}
+
 foreach ($doc in @('README.md', 'README.zh-CN.md', 'LICENSE', 'CHANGELOG.md')) {
     Copy-Item -LiteralPath (Join-Path $repo $doc) -Destination $stage -Force
 }

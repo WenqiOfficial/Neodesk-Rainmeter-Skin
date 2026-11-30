@@ -8,3 +8,6 @@ build/
 *.rmskin
 Thumbs.db
 desktop.ini
+/.local/
+/NeoDesk/@Resources/Fonts/MiSans-*.ttf
+/NeoDesk/@Resources/Images/Avatar.png
