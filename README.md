@@ -57,7 +57,7 @@ This creates a development package named like `NeoDesk_dev+202610082045.zip`.
 To build a release package:
 
 ```powershell
-.\build.ps1 -Release 1.2.2
+.\build.ps1 -Release 1.2.3
 ```
 
 Output is written to:
@@ -71,7 +71,7 @@ See [docs/BUILD.md](docs/BUILD.md).
 
 ## Release
 
-Pushing a tag such as `v1.2.2` triggers the release workflow. GitHub Actions will:
+Pushing a tag such as `v1.2.3` triggers the release workflow. GitHub Actions will:
 
 1. Build the package.
 2. Generate release notes from `CHANGELOG.md`.

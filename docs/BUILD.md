@@ -13,10 +13,10 @@ This generates a development version such as `dev+202610082045`.
 ### Release build
 
 ```powershell
-.\build.ps1 -Release 1.2.2
+.\build.ps1 -Release 1.2.3
 ```
 
-This generates the ZIP and RMSKIN packages for version 1.2.2.
+This generates the ZIP and RMSKIN packages for version 1.2.3.
 
 The output is written to:
 
@@ -69,13 +69,13 @@ All runtime skin files under `NeoDesk\` use UTF-16 LE with BOM.
 `release.yml` runs only when a tag matching `v*` is pushed.
 
 ```powershell
-git tag -a v1.2.2 -m "Release NeoDesk 1.2.2"
-git push origin v1.2.2
+git tag -a v1.2.3 -m "Release NeoDesk 1.2.3"
+git push origin v1.2.3
 ```
 
 The workflow will:
 
-1. Resolve `v1.2.2` to `1.2.2`.
+1. Resolve `v1.2.3` to `1.2.3`.
 2. Build the skin package.
 3. Generate release notes from `CHANGELOG.md`.
 4. Create a GitHub release.

@@ -57,7 +57,7 @@ NeoDesk 使用 **OPPO Sans 4.0**。发布包内含官方原版字体，版权声
 构建发布包：
 
 ```powershell
-.\build.ps1 -Release 1.2.2
+.\build.ps1 -Release 1.2.3
 ```
 
 输出位置：
@@ -71,7 +71,7 @@ NeoDesk 使用 **OPPO Sans 4.0**。发布包内含官方原版字体，版权声
 
 ## 发布
 
-推送 `v1.2.2` 这类 tag 后，GitHub Actions 会自动：
+推送 `v1.2.3` 这类 tag 后，GitHub Actions 会自动：
 
 1. 构建皮肤包。
 2. 从 `CHANGELOG.md` 生成 release 内容。

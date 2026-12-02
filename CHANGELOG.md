@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.3 - 2026-12-02
+
+- Fix the Greeting card showing the placeholder when Windows has an account picture. The card now reads the registered picture for the current user and checks their account picture folders as a fallback.
+- Click the avatar to reload it after changing your Windows account picture.
+- Add widget screenshots to the English and Chinese READMEs.
+
 ## 1.2.2 - 2026-11-30
 
 - Detect physical GPUs on load and refresh, match current adapter LUIDs, and display utilization in PCI order.
